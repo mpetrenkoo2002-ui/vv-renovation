@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy | VV Renovation CRM</title>
+  <meta name="description" content="Privacy policy for VV Renovation CRM, including Gmail API access and handling of Google user data.">
+  <link rel="stylesheet" href="/crm-info/style.css">
+</head>
+<body>
+  <header><div class="wrap"><a href="https://www.vvrenovation.ca/">VV Renovation</a><span>Internal operations</span></div></header>
+  <main class="wrap">
+    <p class="eyebrow">VV RENOVATION CRM</p>
+    <h1>Privacy Policy</h1>
+    <p class="intro">How our CRM processes information, including Google user data.</p>
+    <nav aria-label="Application information"><a href="https://www.vvrenovation.ca/crm-info/">Overview</a><a href="https://www.vvrenovation.ca/crm-privacy/" aria-current="page">Privacy Policy</a><a href="https://www.vvrenovation.ca/crm-terms/">Terms of Service</a></nav>
+    <article>
+      <p class="date">Effective date: November 29, 2026</p>
+      <section><h2>Scope and contact</h2><p>VV Renovation operates this internal CRM for construction opportunity management and team coordination. This notice describes the CRM and its Gmail integration, rather than all services on the company website. Contact <a href="mailto:volodymyr@vvrenovation.ca">volodymyr@vvrenovation.ca</a> for privacy inquiries.</p></section>
+      <section><h2>Information we process</h2><p>The CRM processes work account information, assigned roles, project records, contacts, notes, review decisions and follow-up tasks. Supabase provides authentication.</p><p>When the designated mailbox owner grants permission, the integration requests Google's Gmail read-only permission (<code>gmail.readonly</code>). This scope permits reading mailbox data. The integration limits its automated search to BidCentral Daily Matches messages from the configured sender, with an optional label filter. It retrieves matching message headers and bodies to extract tender details. It does not use unrelated mail for other purposes, and does not send, modify or delete email.</p></section>
+      <section><h2>Use and storage of Google user data</h2><p>The integration uses extracted information to populate the company's opportunity inbox, identify relevant work, avoid duplicates and support authorised internal review. The CRM database retains structured project identifiers, titles, listed owners, closing dates, matching and review flags, message identifiers and timestamps needed for deduplication, and synchronisation counts and status. Original Gmail messages are processed temporarily; the integration does not intentionally persist full message bodies to the CRM database. OAuth credentials and refresh tokens are held in server-side secrets, not the public website.</p><p>The application does not sell Google user data, use it for advertising, or send it to AI models for training.</p></section>
+      <section><h2>Access and service providers</h2><p>Approved workspace members can see extracted project information for their work. The CRM does not provide them access to the connected mailbox or OAuth tokens. Google provides Gmail API and OAuth authorisation; Supabase provides authentication, database storage and server-side synchronisation; Netlify hosts the application. These providers process information necessary to provide their services. Their handling is also governed by their own terms and policies.</p><p>VV Renovation CRM's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p></section>
+      <section><h2>Security</h2><p>We use HTTPS, authenticated workspace access, role and workspace-based database access policies, restricted server-side credentials and read-only Gmail authorisation to help protect information. No system can guarantee absolute security. Report suspected unauthorised access to the workspace administrator.</p></section>
+      <section><h2>Retention, revocation and deletion</h2><p>Structured project and follow-up records are retained as needed for operational and recordkeeping purposes. Message identifiers and synchronisation metadata help avoid duplicate imports and diagnose sync status.</p><p>The mailbox owner can stop future access by removing the integration in <a href="https://myaccount.google.com/connections">Google Account connections settings</a>. Revocation does not automatically remove previously imported project data. To request disconnection, deletion of stored credentials or previously imported Google-derived data, correction, or access to information, contact <a href="mailto:volodymyr@vvrenovation.ca">volodymyr@vvrenovation.ca</a>. We will review requests and explain any applicable recordkeeping requirements.</p></section>
+      <section><h2>Changes to this notice</h2><p>We will update this notice when the integration or its data practices change and obtain additional consent when required before accessing new types of Google user data.</p></section>
+    </article>
+  </main>
+  <footer class="wrap">VV Renovation · Greater Vancouver, British Columbia</footer>
+</body>
+</html>

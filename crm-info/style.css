@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f7fa; color: #18263a; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 880px; margin: auto; padding: 28px 24px; }
+header { background: #fff; border-bottom: 1px solid #dbe3ee; }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-block: 18px; }
+header a { font-size: 22px; font-weight: 750; color: #18263a; text-decoration: none; }
+header span, .eyebrow, .date { color: #52657e; font-size: 13px; }
+.eyebrow { color: #254da5; font-weight: 700; letter-spacing: .1em; margin-top: 20px; }
+h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; letter-spacing: -.035em; margin: 6px 0 14px; }
+h2 { font-size: 21px; line-height: 1.35; margin: 0 0 10px; }
+.intro { font-size: 18px; color: #51627d; margin-bottom: 24px; }
+nav { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 24px; font-size: 14px; font-weight: 650; }
+nav [aria-current] { color: #18263a; text-decoration-thickness: 2px; }
+a { color: #174bad; text-underline-offset: 3px; }
+article { padding: clamp(20px, 5vw, 38px); background: #fff; border: 1px solid #dbe3ee; border-radius: 14px; }
+p { margin: 0 0 14px; }
+section + section { border-top: 1px solid #e4eaf0; margin-top: 22px; padding-top: 22px; }
+section p:last-child { margin-bottom: 0; }
+code { overflow-wrap: anywhere; background: #eff3fa; padding: 2px 4px; }
+footer { font-size: 13px; color: #52657e; }
+@media (max-width: 490px) { header span { display: none; } .wrap { padding-inline: 18px; } }
