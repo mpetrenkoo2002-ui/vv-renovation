@@ -17,3 +17,8 @@
   font-size: 14px;
   line-height: 1.5;
 }
+
+.estimate-section .quote-security-note,
+.estimate-section .quote-request-status {
+  color: #c6d3de;
+}
