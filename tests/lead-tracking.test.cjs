@@ -35,13 +35,22 @@ function harness(options = {}) {
   form.fields = new Map();
   form.status = null;
   form.resetCount = 0;
+  const captcha = options.captcha ? new Element('div') : null;
+  let captchaResets = 0;
+  if (captcha) captcha.setAttribute('data-widget-id', '0');
   for (const [name, value] of Object.entries({ name: 'Fixture Person', email: 'fixture@example.test', phone: '5555555555', message: 'Fixture message' })) {
     const field = new Element('input');
     Object.assign(field, { name, value });
     form.fields.set(name, field);
   }
+  for (const [name, value] of Object.entries({ _gotcha: options.honeypot || '', 'g-recaptcha-response': options.captchaToken || '' })) {
+    const field = new Element(name === '_gotcha' ? 'input' : 'textarea');
+    Object.assign(field, { name, value });
+    form.fields.set(name, field);
+  }
   form.querySelector = selector => {
-    const name = /input\[name="([^"]+)"\]/.exec(selector)?.[1];
+    if (selector === '.quote-captcha-widget') return captcha;
+    const name = /(?:input)?\[name="([^"]+)"\]/.exec(selector)?.[1];
     return form.fields.get(name) || null;
   };
   form.querySelectorAll = () => [button];
@@ -82,6 +91,7 @@ function harness(options = {}) {
       return options.fetch ? options.fetch(url, init) : { ok: true, json: async () => ({ ok: true }) };
     },
     AbortController, setTimeout, clearTimeout,
+    grecaptcha: { reset(id) { assert.equal(id, 0); captchaResets++; form.fields.get('g-recaptcha-response').value = ''; } },
     addEventListener() {},
   };
   const context = {
@@ -98,6 +108,7 @@ function harness(options = {}) {
   return {
     form, button, phone, email, stored, events, metaEvents, requests,
     field: name => form.fields.get(name)?.value,
+    captchaResets: () => captchaResets,
     submit: async () => {
       const event = { defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
       if (form.listeners.submit) await form.listeners.submit(event);
@@ -274,4 +285,64 @@ test('invalid forms and non-Formspree destinations do not produce accepted leads
   const native = harness({ endpoint: 'https://example.test/contact' });
   assert.equal((await native.submit()).defaultPrevented, false);
   assert.equal(native.requests.length, 0);
+});
+
+test('a missing CAPTCHA blocks the request without losing customer input or producing conversions', async () => {
+  const h = harness({ captcha: true });
+  await h.submit();
+  assert.equal(h.requests.length, 0);
+  assert.equal(h.events.length, 0);
+  assert.equal(h.metaEvents.length, 0);
+  assert.equal(h.field('message'), 'Fixture message');
+  assert.equal(h.button.disabled, false);
+  assert.match(h.form.status.textContent, /complete the security check/);
+});
+
+test('verified form submits its CAPTCHA token alongside attribution, but never sends that token to analytics', async () => {
+  const h = harness({ captcha: true, captchaToken: 'fixture-token', url: 'https://www.vvrenovation.ca/?gclid=fixture-click' });
+  await h.submit();
+  assert.equal(h.requests[0].body.get('g-recaptcha-response'), 'fixture-token');
+  assert.equal(h.requests[0].body.get('gclid'), 'fixture-click');
+  assert.equal(h.events.filter(e => e.name === 'generate_lead').length, 1);
+  assert.equal(JSON.stringify([h.events, h.metaEvents]).includes('fixture-token'), false);
+});
+
+test('server rejection resets the one-use CAPTCHA, preserves input and blocks retry until a fresh verification', async () => {
+  const h = harness({ captcha: true, captchaToken: 'expired-token', fetch: async () => ({ ok: false, json: async () => ({ errors: [{ code: 'CAPTCHA_FAILED' }] }) }) });
+  await h.submit();
+  assert.equal(h.captchaResets(), 1);
+  assert.equal(h.field('message'), 'Fixture message');
+  assert.equal(h.events.length, 0);
+  assert.equal(h.metaEvents.length, 0);
+  await h.submit();
+  assert.equal(h.requests.length, 1);
+  assert.equal(h.button.disabled, false);
+});
+
+test('a populated honeypot never produces a request or an accepted-lead event', async () => {
+  const h = harness({ captcha: true, captchaToken: 'fixture-token', honeypot: 'automated content' });
+  await h.submit();
+  assert.equal(h.requests.length, 0);
+  assert.equal(h.events.length, 0);
+  assert.equal(h.metaEvents.length, 0);
+});
+
+test('all public Formspree forms include the honeypot, CAPTCHA and shared protection assets', () => {
+  const root = path.join(__dirname, '..');
+  const pages = fs.readdirSync(root).filter(name => name.endsWith('.html'));
+  let protectedForms = 0;
+  for (const page of pages) {
+    const html = fs.readFileSync(path.join(root, page), 'utf8');
+    const forms = [...html.matchAll(/<form\b[^>]*action="https:\/\/formspree\.io\/f\/mqedjzqz"[^>]*>[\s\S]*?<\/form>/g)];
+    if (!forms.length) continue;
+    for (const [form] of forms) {
+      assert.match(form, /name="_gotcha"/, page);
+      assert.match(form, /class="quote-captcha-widget" data-sitekey="6LelUzkuAAAAAGM3PhCNxqxEnStmKGErEPgfFISs"/, page);
+      protectedForms++;
+    }
+    assert.match(html, /form-protection\.css\?v=20261129-captcha/, page);
+    assert.match(html, /js\/form-protection\.js\?v=20261129-captcha/, page);
+    assert.match(html, /js\/analytics\.js\?v=20261129-captcha/, page);
+  }
+  assert.equal(protectedForms, 16);
 });

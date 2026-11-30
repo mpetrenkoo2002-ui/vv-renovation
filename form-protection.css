@@ -1,0 +1,19 @@
+.contact-form .quote-honeypot[hidden] {
+  display: none !important;
+}
+
+.contact-form .quote-security {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.contact-form .quote-captcha-widget {
+  min-height: 78px;
+  max-width: 100%;
+}
+
+.contact-form .quote-security-note {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}

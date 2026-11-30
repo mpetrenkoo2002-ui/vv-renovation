@@ -201,14 +201,38 @@
     status.setAttribute('aria-live', 'polite');
     status.hidden = true;
     form.appendChild(status);
+    var captcha = form.querySelector('.quote-captcha-widget');
     var buttons = Array.from(form.querySelectorAll('button[type="submit"], input[type="submit"]'));
     var initialDisabled = buttons.map(function (button) { return button.disabled; });
+
+    function showFormError(message) {
+      status.hidden = false;
+      status.setAttribute('role', 'alert');
+      status.textContent = message;
+    }
+
+    function resetCaptcha() {
+      var widgetId = captcha && captcha.getAttribute('data-widget-id');
+      if (widgetId !== null && window.grecaptcha) {
+        try { window.grecaptcha.reset(Number(widgetId)); } catch (_) {}
+      }
+    }
 
     form.addEventListener('submit', async function (event) {
       if (event.defaultPrevented) return;
       event.preventDefault();
       if (pending || accepted) return;
       if (form.checkValidity && !form.checkValidity()) { form.reportValidity(); return; }
+      var honeypot = form.querySelector('input[name="_gotcha"]');
+      if (honeypot && honeypot.value) {
+        showFormError('We couldn’t send your request. Please check the form or call us using the number above.');
+        return;
+      }
+      var captchaResponse = form.querySelector('[name="g-recaptcha-response"]');
+      if (captcha && (!captchaResponse || !captchaResponse.value.trim())) {
+        showFormError('Please complete the security check before sending. If it does not load, please call us using the number above.');
+        return;
+      }
       pending = true;
       addAttribution(form, leadId);
       var payload = new window.FormData(form);
@@ -231,8 +255,8 @@
         form.reset();
         status.textContent = 'Thank you — your request has been received. We’ll contact you shortly.';
       } catch (_) {
-        status.setAttribute('role', 'alert');
-        status.textContent = 'We couldn’t confirm your request. Please try again or call us using the number above.';
+        resetCaptcha();
+        showFormError('We couldn’t confirm your request. Please complete the security check again and retry, or call us using the number above.');
       } finally {
         if (timeout !== null) window.clearTimeout(timeout);
         pending = false;

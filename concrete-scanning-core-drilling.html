@@ -30,6 +30,7 @@
   <script type="application/ld+json" id="concrete-faq-schema">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is concrete scanning used for?","acceptedAnswer":{"@type":"Answer","text":"Scanning helps identify reinforcement and other embedded features in the work area before drilling or cutting. What can be detected depends on the equipment, concrete and site conditions; a scan is not a guarantee that every embedded object will be found."}},{"@type":"Question","name":"Can I request scanning and drilling together?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose “Scanning + core drilling” in the quote form and describe the work. You can also request either service separately."}},{"@type":"Question","name":"What information do you need for a quote?","acceptedAnswer":{"@type":"Answer","text":"Start with the site location and the service you need. For drilling, include the number and approximate diameter of openings, concrete thickness if known, and whether the work is in a wall or floor. Photos, drawings and access details help us review the request."}},{"@type":"Question","name":"Can you confirm the opening size from photos?","acceptedAnswer":{"@type":"Answer","text":"Photos help with an initial review, but may not show the concrete thickness, access constraints or what is embedded inside. Required dimensions and site conditions need to be confirmed before the work is agreed."}},{"@type":"Question","name":"What areas do you serve?","acceptedAnswer":{"@type":"Answer","text":"VV Renovation serves Greater Vancouver. Include the site city or address in your request so we can discuss the location and scheduling."}}]}</script>
   <script src="js/tracking-bootstrap.js?v=20261106-website-calls"></script>
 
+  <link rel="stylesheet" href="form-protection.css?v=20261129-captcha">
 </head>
 <body class="concrete-page" data-page="concrete-scanning-core-drilling">
 <!-- Meta Pixel fallback for browsers without JavaScript -->
@@ -176,6 +177,12 @@ src="https://www.facebook.com/tr?id=1789259645630228&amp;ev=PageView&amp;noscrip
       <label for="concrete-message">Project details *<textarea id="concrete-message" name="message" rows="4" required maxlength="5000" placeholder="Describe the work, access conditions and any timing requirements."></textarea></label>
       <input type="hidden" name="_subject" value="Concrete Scanning / Core Drilling — VV Renovation Quote Request">
       <input type="hidden" name="source_page" value="concrete-scanning-core-drilling">
+      <div class="quote-honeypot" hidden aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <div class="quote-security">
+        <div class="quote-captcha-widget" data-sitekey="6LelUzkuAAAAAGM3PhCNxqxEnStmKGErEPgfFISs"></div>
+        <p class="quote-security-note">Please complete the security check before sending.</p>
+        <noscript>Please enable JavaScript to send this form, or call (778) 358-4010.</noscript>
+      </div>
       <button class="btn btn-primary contact-submit" type="submit" data-concrete-quote="buttonText">Request a Quote</button>
     </form>
   </div>
@@ -302,6 +309,7 @@ src="https://www.facebook.com/tr?id=1789259645630228&amp;ev=PageView&amp;noscrip
 <script src="js/site-settings.js?v=20260927-decoration"></script>
 <script src="js/concrete-content.js?v=20261101-phone"></script>
 <script src="js/concrete-navigation.js"></script>
-<script src="js/analytics.js?v=20261106-website-calls"></script>
+<script src="js/form-protection.js?v=20261129-captcha"></script>
+<script src="js/analytics.js?v=20261129-captcha"></script>
 </body>
 </html>

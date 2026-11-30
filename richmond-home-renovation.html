@@ -107,6 +107,7 @@
   <link rel="stylesheet" href="richmond.css?v=20261114-cards-3">
   <link rel="icon" href="favicon.ico">
 
+  <link rel="stylesheet" href="form-protection.css?v=20261129-captcha">
 </head>
 
 <body class="project-page location-page">
@@ -470,6 +471,12 @@ src="https://www.facebook.com/tr?id=1789259645630228&amp;ev=PageView&amp;noscrip
             <div class="field"><label for="richmond-message">Project details *</label><textarea id="richmond-message" name="message" rows="5" placeholder="Include the rooms, approximate size, current condition and desired work." required></textarea></div>
             <input type="hidden" name="_subject" value="Richmond Renovation Quote Request — VV Renovation">
             <input type="hidden" name="source_page" value="richmond-home-renovation">
+            <div class="quote-honeypot" hidden aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+            <div class="quote-security">
+              <div class="quote-captcha-widget" data-sitekey="6LelUzkuAAAAAGM3PhCNxqxEnStmKGErEPgfFISs"></div>
+              <p class="quote-security-note">Please complete the security check before sending.</p>
+              <noscript>Please enable JavaScript to send this form, or call (778) 358-4010.</noscript>
+            </div>
             <button class="btn btn-primary form-submit" type="submit">Request a Free Estimate</button>
           </form>
         </div>
@@ -583,7 +590,8 @@ src="https://www.facebook.com/tr?id=1789259645630228&amp;ev=PageView&amp;noscrip
   </footer>
 
 <script src="js/site-settings.js?v=20260927-decoration"></script>
-  <script src="js/analytics.js?v=20261106-website-calls"></script>
+  <script src="js/form-protection.js?v=20261129-captcha"></script>
+<script src="js/analytics.js?v=20261129-captcha"></script>
   <script src="js/service-cards.js?v=20261031-hover"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
